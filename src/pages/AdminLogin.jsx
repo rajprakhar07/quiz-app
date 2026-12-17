@@ -7,6 +7,7 @@ import { auth } from '../lib/firebase';
 import { useStore } from '../store/useStore';
 import toast from 'react-hot-toast';
 import ParticleBackground from '../components/ui/ParticleBackground';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth';
 
 export default function AdminLogin() {
   const navigate     = useNavigate();
@@ -43,6 +44,16 @@ export default function AdminLogin() {
       setLoading(false);
     }
   };
+  const handleReset = async () => {
+  if (!email) return toast.error('Enter your email first');
+  try {
+    await sendPasswordResetEmail(auth, email);
+    toast.success('If this email is registered, a reset link has been sent. Check spam too.');
+  } catch (err) {
+    console.log(err.code, err.message);
+    toast.error('Could not send reset email');
+  }
+};
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 relative">
@@ -117,6 +128,12 @@ export default function AdminLogin() {
               }
             </motion.button>
           </form>
+             {mode === 'login' && (
+            <button type="button" onClick={handleReset}
+              className="w-full text-center text-violet-300 hover:text-white text-sm mt-4">
+              Forgot password?
+            </button>
+          )}
         </div>
 
         <button onClick={() => navigate('/')}

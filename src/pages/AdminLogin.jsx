@@ -31,12 +31,12 @@ export default function AdminLogin() {
       toast.success(mode === 'login' ? 'Welcome back! 👋' : 'Account created! 🎉');
       navigate('/admin/dashboard');
     } catch (err) {
+      console.log(err.code, err.message);
       const msgs = {
-        'auth/user-not-found':   'No account found with this email',
-        'auth/wrong-password':   'Incorrect password',
-        'auth/email-already-in-use': 'Email already in use',
-        'auth/weak-password':    'Password must be at least 6 characters',
-        'auth/invalid-email':    'Invalid email address',
+        'auth/invalid-credential': 'Wrong email or password, or account not registered',
+        'auth/operation-not-allowed': 'Email/password login is not enabled',
+        'auth/unauthorized-domain': 'This domain is not authorized in Firebase',
+        'auth/too-many-requests': 'Too many attempts. Try again later',
       };
       toast.error(msgs[err.code] || err.message);
     } finally {
